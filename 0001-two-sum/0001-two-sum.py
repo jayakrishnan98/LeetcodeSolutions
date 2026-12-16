@@ -1,12 +1,12 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        hashmap = {}
+        hash = {}
 
-        for idx, value in enumerate(nums):
-            complement = target - value
+        for idx, num in enumerate(nums):
+            complement = target - num
+            if complement in hash:
+                return [hash[complement], idx]
 
-            if complement in hashmap:
-                return [hashmap[complement], idx]
-             
-            hashmap[value] = idx
-    
+            hash[num] = idx
+        
+        return [-1, -1]
